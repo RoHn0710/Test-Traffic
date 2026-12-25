@@ -16,6 +16,10 @@ jobs:
       run:
         working-directory: traffic_collector
 
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -34,32 +38,15 @@ jobs:
 
       - name: Test Python collector
         run: |
+          rm -f mock.db mock.db-wal mock.db-shm
           python collector.py --mock --once --db mock.db
 
       - name: Check collection status
         run: |
           python collector.py --status --db mock.db
 
-      - name: Test Supabase connection
+      - name: Test Supabase synchronization
         env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_TABLE: python_traffic_test
         run: |
-          python - <<'PY'
-          import os
-          import requests
-
-          url = os.environ["SUPABASE_URL"].rstrip("/")
-          key = os.environ["SUPABASE_KEY"]
-
-          response = requests.get(
-              url + "/rest/v1/python_traffic_records",
-              headers={"apikey": key},
-              params={"select": "record_type", "limit": 1},
-              timeout=30
-          )
-
-          print("HTTP Status:", response.status_code)
-          response.raise_for_status()
-          print("Supabase connection successful!")
-          PY
+          python supabase_sync.py mock.db
