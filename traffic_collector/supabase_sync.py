@@ -14,6 +14,7 @@ HEADERS = {
 }
 
 DB_PATH = sys.argv[1]
+TABLE_NAME = os.environ.get("SUPABASE_TABLE", "python_traffic_records")
 
 if not os.path.isfile(DB_PATH):
     raise FileNotFoundError(DB_PATH)
