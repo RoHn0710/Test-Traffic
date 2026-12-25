@@ -1,0 +1,6 @@
+Model,Accuracy,Macro F1
+"Direct Tree (depth=4, true labels)",0.6806,0.5867
+"Surrogate Tree (depth=4, distilled)",0.6806,0.5867
+[Reference] Final class-balanced model,0.6286,0.5831
+Random Forest (unbalanced),0.6672,0.534
+"XGBoost (unbalanced, = Model B)",0.6538,0.5645

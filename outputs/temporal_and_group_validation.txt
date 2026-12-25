@@ -1,0 +1,11 @@
+TEMPORAL SPLIT (train < 2024-02-01, test >= 2024-02-01)
+Model A accuracy: 0.8922
+Model B accuracy: 0.6538
+Gap: 23.8 points
+
+GROUPED CV (5-fold, grouped by Road/Intersection Name, 16 roads)
+Model A accuracy: 0.8850
+Model B accuracy: 0.5962
+Gap: 28.9 points
+
+Compare both to the random-split gap: 24.3 points

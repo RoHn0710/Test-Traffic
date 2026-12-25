@@ -1,0 +1,11 @@
+Feature Set,N Features,Accuracy,Macro F1
+Dummy (most_frequent),8,0.5229,0.1717
+Model A (all features),13,0.8971,0.8649
+Model B (context-only features),8,0.6538,0.5645
+Volume only,1,0.8909,0.8598
+Model C (5 proxies only),5,0.8798,0.8424
+Area only,1,0.5962,0.3112
+Area + Pedestrian,2,0.6499,0.5166
+Area + Pedestrian + Incidents,3,0.6756,0.5814
+Model B minus Pedestrian,7,0.5945,0.4145
+5 noise features only,5,0.4648,0.22

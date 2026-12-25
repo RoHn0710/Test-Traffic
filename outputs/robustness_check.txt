@@ -1,0 +1,25 @@
+ROBUSTNESS CHECK: Model B top feature sensitivity analysis
+============================================================
+
+CHECK 1: Area confound test
+Raw correlation (Pedestrian and Cyclist Count vs Congestion Level): -0.7388
+Partial correlation, controlling for Area: -0.7319
+Attenuation from Area: 0.9%
+
+CHECK 2: Ablation test
+Model B (full, with Pedestrian and Cyclist Count): 0.6538
+Model B minus Pedestrian and Cyclist Count: 0.5945
+
+Accuracy drop: 0.0593 (5.9 points)
+Compare to Model A/B gap: 24.3 points (4.1x larger)
+
+CHECK 3: Step-function test
+Best single-threshold split: Road Capacity Utilization >= 75.0%
+Eta-squared (binary split): 0.8460
+Linear regression R^2 (continuous fit): 0.7542
+Binary split explains 1.12x more variance than the continuous fit
+=> Confirms a step function, not an organic/behavioral correlation.
+
+REVISED CONCLUSION: gradient of leakage, not binary clean/leaky. Model B
+leaks less than Model A (coarse proxy vs continuous proxies), not zero.
+Do not describe Pedestrian and Cyclist Count as "genuine" or causal.

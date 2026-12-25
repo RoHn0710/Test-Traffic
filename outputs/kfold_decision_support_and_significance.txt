@@ -1,0 +1,13 @@
+SIGNIFICANCE TEST: Model A vs Model B (paired, 5-fold)
+============================================================
+Model A per-fold accuracy: [np.float64(0.8831), np.float64(0.897), np.float64(0.9037), np.float64(0.8909), np.float64(0.8914)]
+Model B per-fold accuracy: [np.float64(0.6544), np.float64(0.6547), np.float64(0.6586), np.float64(0.6335), np.float64(0.648)]
+Model A: 0.8932 ± 0.0069
+Model B: 0.6498 ± 0.0089
+Paired t-test: t = 53.4192, p = 0.000001
+
+K-FOLD CV: Final decision-support model + surrogate tree
+============================================================
+Final model accuracy: 0.6216 ± 0.0158
+Surrogate fidelity:   0.7389 ± 0.0111
+Surrogate accuracy:   0.6748 ± 0.0107

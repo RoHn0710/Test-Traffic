@@ -1,0 +1,14 @@
+Dropped Feature,Feature Set,N Features,Accuracy,Accuracy Delta,Macro F1,Macro F1 Delta
+Traffic Volume,Model A minus Traffic Volume,12,0.8965,-0.0006,0.8627,-0.0022
+Average Speed,Model A minus Average Speed,12,0.8887,-0.0084,0.8509,-0.014
+Travel Time Index,Model A minus Travel Time Index,12,0.8932,-0.0039,0.8589,-0.006
+Road Capacity Utilization,Model A minus Road Capacity Utilization,12,0.8954,-0.0017,0.8618,-0.0031
+Environmental Impact,Model A minus Environmental Impact,12,0.8971,0.0,0.8649,0.0
+Incident Reports,Model B minus Incident Reports,7,0.6169,-0.0369,0.5067,-0.0578
+Public Transport Usage,Model B minus Public Transport Usage,7,0.6421,-0.0117,0.5442,-0.0203
+Traffic Signal Compliance,Model B minus Traffic Signal Compliance,7,0.6555,0.0017,0.5645,0.0
+Parking Usage,Model B minus Parking Usage,7,0.6538,0.0,0.5688,0.0043
+Pedestrian and Cyclist Count,Model B minus Pedestrian and Cyclist Count,7,0.5945,-0.0593,0.4145,-0.15
+Weather_enc,Model B minus Weather_enc,7,0.651,-0.0028,0.5573,-0.0072
+Road_enc,Model B minus Road_enc,7,0.6583,0.0045,0.5675,0.003
+Area_enc,Model B minus Area_enc,7,0.5833,-0.0705,0.4606,-0.1039

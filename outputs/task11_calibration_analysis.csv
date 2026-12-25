@@ -1,0 +1,5 @@
+Model,Accuracy,Critical ECE (ovr),Top-1 ECE
+"Model A (full, unbalanced)",0.8971,0.0326,0.0559
+"Model B (context-only, unbalanced)",0.6538,0.0786,0.1136
+"Deployed final model (balanced, before recalib.)",0.6286,0.0928,0.1034
+"Deployed final model (balanced, AFTER isotonic recalib.)",0.6007,0.1513,0.0449

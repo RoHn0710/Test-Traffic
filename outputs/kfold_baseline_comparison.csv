@@ -1,0 +1,4 @@
+Model,Accuracy (mean),Accuracy (std),F1 (mean),F1 (std)
+Logistic Regression,0.61,0.0049,0.5337,0.0035
+Random Forest,0.6657,0.005,0.6101,0.0076
+XGBoost,0.6498,0.0089,0.6259,0.0054

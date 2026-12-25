@@ -1,0 +1,13 @@
+K-FOLD CROSS-VALIDATION SUMMARY (5-fold stratified)
+============================================================
+
+PART A: Composite-score analysis
+Model A (full features):    0.8932 ± 0.0069 accuracy, 0.8932 ± 0.0065 weighted F1, 0.8588 ± 0.0081 macro F1
+Model B (context-only features): 0.6498 ± 0.0089 accuracy, 0.6259 ± 0.0054 weighted F1, 0.5616 ± 0.0068 macro F1
+Cross-validated gap: 24.3 points
+
+Baseline comparison (context-only feature set):
+              Model  Accuracy (mean)  Accuracy (std)  F1 (mean)  F1 (std)
+Logistic Regression           0.6100          0.0049     0.5337    0.0035
+      Random Forest           0.6657          0.0050     0.6101    0.0076
+            XGBoost           0.6498          0.0089     0.6259    0.0054
