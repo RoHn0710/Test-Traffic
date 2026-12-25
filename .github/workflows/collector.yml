@@ -3,12 +3,21 @@ name: Chennai Traffic Collector
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '7,47 0-23/2 * * *'
+    - cron: '27 1-23/2 * * *'
 
 permissions:
   contents: read
 
+concurrency:
+  group: chennai-traffic-collector
+  cancel-in-progress: false
+
 jobs:
   collect:
+    if: github.event_name == 'workflow_dispatch' || vars.TOMTOM_ARCHIVAL_APPROVED == 'true'
+
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -17,8 +26,10 @@ jobs:
         working-directory: traffic_collector
 
     env:
+      TOMTOM_API_KEY: ${{ secrets.TOMTOM_API_KEY }}
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      ARCHIVAL_APPROVED: ${{ vars.TOMTOM_ARCHIVAL_APPROVED }}
 
     steps:
       - name: Checkout repository
@@ -36,17 +47,59 @@ jobs:
             pip install -r requirements.txt
           fi
 
-      - name: Test Python collector
-        run: |
-          rm -f mock.db mock.db-wal mock.db-shm
-          python collector.py --mock --once --db mock.db
-
-      - name: Check collection status
-        run: |
-          python collector.py --status --db mock.db
-
-      - name: Test Supabase synchronization
+      - name: Test collector in mock mode
+        if: env.ARCHIVAL_APPROVED != 'true'
         env:
           SUPABASE_TABLE: python_traffic_test
         run: |
+          rm -f mock.db mock.db-wal mock.db-shm
+          python collector.py --mock --once --db mock.db
           python supabase_sync.py mock.db
+
+      - name: Check API quota and reserve cycle
+        if: env.ARCHIVAL_APPROVED == 'true'
+        id: reserve
+        run: |
+          python - <<'PY'
+          import os
+          import requests
+
+          url = os.environ["SUPABASE_URL"].rstrip("/")
+          key = os.environ["SUPABASE_SERVICE_ROLE_KEY"]
+
+          response = requests.post(
+              url + "/rest/v1/rpc/reserve_python_cycle",
+              headers={
+                  "apikey": key,
+                  "Content-Type": "application/json"
+              },
+              json={},
+              timeout=30
+          )
+
+          response.raise_for_status()
+          approved = response.json() is True
+
+          print("Collection approved:", approved)
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"approved={str(approved).lower()}\n")
+          PY
+
+      - name: Collect live traffic data
+        if: steps.reserve.outputs.approved == 'true'
+        run: |
+          rm -f cloud.db cloud.db-wal cloud.db-shm
+          python collector.py --once --db cloud.db
+
+      - name: Upload records to Supabase
+        if: steps.reserve.outputs.approved == 'true'
+        env:
+          SUPABASE_TABLE: python_traffic_records
+        run: |
+          python supabase_sync.py cloud.db
+
+      - name: Show collection status
+        if: steps.reserve.outputs.approved == 'true'
+        run: |
+          python collector.py --status --db cloud.db
