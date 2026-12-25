@@ -39,3 +39,27 @@ jobs:
       - name: Check collection status
         run: |
           python collector.py --status --db mock.db
+
+      - name: Test Supabase connection
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          python - <<'PY'
+          import os
+          import requests
+
+          url = os.environ["SUPABASE_URL"].rstrip("/")
+          key = os.environ["SUPABASE_KEY"]
+
+          response = requests.get(
+              url + "/rest/v1/python_traffic_records",
+              headers={"apikey": key},
+              params={"select": "record_type", "limit": 1},
+              timeout=30
+          )
+
+          print("HTTP Status:", response.status_code)
+          response.raise_for_status()
+          print("Supabase connection successful!")
+          PY
