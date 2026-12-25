@@ -53,7 +53,7 @@ for table in ["flow", "incidents", "weather"]:
         continue
 
     response = requests.post(
-        f"{SUPABASE_URL}/rest/v1/python_traffic_records",
+        f"{SUPABASE_URL}/rest/v1/{TABLE_NAME}",
         headers=HEADERS,
         params={
             "on_conflict": "record_type,ts_utc,location_id"
